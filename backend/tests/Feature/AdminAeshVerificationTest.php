@@ -25,7 +25,7 @@ class AdminAeshVerificationTest extends TestCase
     {
         parent::setUp();
         $this->seed(DatabaseSeeder::class);
-        $this->admin = User::where('role', 'admin')->first();
+        $this->admin = User::factory()->create(['role' => 'admin']);
 
         $aesh = User::factory()->create(['role' => 'aesh', 'name' => 'Samira AESH']);
         $this->profile = AeshProfile::create([

@@ -22,7 +22,7 @@ class AeshCsvImportTest extends TestCase
     {
         parent::setUp();
         $this->seed(DatabaseSeeder::class);
-        $this->admin = User::where('role', 'admin')->first();
+        $this->admin = User::factory()->create(['role' => 'admin']);
         $this->parent = User::factory()->create(['role' => 'parent']);
         Notification::fake();
     }

@@ -67,6 +67,7 @@ associés. Points d'attention spécifiques à la production :
 | `STRIPE_PLATFORM_FEE_ENABLED` | **`false` pour la V1** : aucune session Stripe, la demande acceptée passe à `confirmed` en un clic |
 | `STRIPE_SECRET` / `STRIPE_WEBHOOK_SECRET` | laisser vides en V1 ; à renseigner (clés `sk_live_...` + secret du webhook) uniquement à l'activation du paiement |
 | `FIREBASE_CREDENTIALS` | chemin vers le service account réel, jamais commité |
+| `ADMIN_SEED_PASSWORD` | laisser vide : `AdminUserSeeder` ne crée aucun compte hors `APP_ENV=local` |
 | `QUEUE_CONNECTION` | `database` (déjà en place) — nécessite un worker actif (`php artisan queue:work`) pour les emails transactionnels (US-16) |
 
 ## Étapes de déploiement (Railway + Vercel)

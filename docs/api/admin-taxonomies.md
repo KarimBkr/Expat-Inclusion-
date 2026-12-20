@@ -4,12 +4,12 @@ Gestion admin des référentiels métier. Accès réservé au rôle `admin`.
 
 ## Compte admin de dev
 
-Créé par `AdminUserSeeder` :
+Créé par `AdminUserSeeder` (uniquement avec `APP_ENV=local`) :
 
 | Champ | Valeur |
 |-------|--------|
 | Email | `admin@expat-inclusion.test` |
-| Mot de passe | `Password1` |
+| Mot de passe | valeur de `ADMIN_SEED_PASSWORD` dans `backend/.env` |
 
 ---
 

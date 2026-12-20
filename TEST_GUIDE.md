@@ -60,9 +60,9 @@ Aucun identifiant n'est versionné dans la documentation. Créez vos comptes vou
 
 - **Parent** et **AESH** : http://localhost:3000/inscription, choisir le rôle. Valider l'email
   avec le lien reçu (Mailpit, ou `backend/storage/logs/laravel.log` avec `MAIL_MAILER=log`).
-- **Admin** : `php artisan migrate --seed` crée un compte admin local
-  (`admin@expat-inclusion.test`, mot de passe défini dans `backend/database/seeders/AdminUserSeeder.php`).
-  Ce compte est réservé au développement : ne jamais exécuter ce seeder en production sans changer le mot de passe.
+- **Admin** : renseigner `ADMIN_SEED_PASSWORD` dans `backend/.env`, puis `php artisan migrate --seed`
+  crée un compte admin local (`admin@expat-inclusion.test`, avec ce mot de passe).
+  Le seeder ne fait rien hors `APP_ENV=local` : en production, aucun compte n'est créé par `--seed`.
 - Pour qu'un parent trouve un AESH, l'AESH doit créer son profil et envoyer ses documents,
   puis l'admin doit l'approuver (US-08).
 

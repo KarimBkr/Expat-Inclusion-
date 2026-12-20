@@ -1,3 +1,5 @@
+# Local development only: the passwords below are throwaway values for the local MySQL
+# container and are never used in production (see docs/ops/runbook.md).
 services:
   mysql:
     image: mysql:8.0
