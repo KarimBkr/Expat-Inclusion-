@@ -151,7 +151,9 @@ export default function AeshDocumentsPage() {
 
       <div className="bg-card rounded-2xl shadow-sm border border-line p-8 mb-8">
         {error && (
-          <div className="mb-6 p-3 bg-danger/10 text-danger text-sm rounded-lg">{error}</div>
+          <div role="alert" className="mb-6 p-3 bg-danger/10 text-danger text-sm rounded-lg">
+            {error}
+          </div>
         )}
         {success && (
           <div role="status" className="mb-6 p-3 bg-primary-light text-primary text-sm rounded-lg">

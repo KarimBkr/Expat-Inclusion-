@@ -55,6 +55,15 @@ class AeshDocumentTest extends TestCase
         ])->assertStatus(422)->assertJsonValidationErrors(['file']);
     }
 
+    public function test_upload_echoue_au_dela_de_5_mo(): void
+    {
+        $this->actingAs($this->aesh)->postJson('/api/aesh/documents', [
+            'type' => 'cv',
+            'file' => UploadedFile::fake()->create('cv.pdf', 5121, 'application/pdf'),
+        ])->assertStatus(422)->assertJsonPath('errors.file.0', 'Le fichier ne peut pas dépasser 5 Mo.');
+        $this->assertSame(0, AeshDocument::count());
+    }
+
     public function test_upload_impossible_sans_profil(): void
     {
         $aeshSansProfil = User::factory()->create(['role' => 'aesh']);
