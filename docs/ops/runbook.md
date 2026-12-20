@@ -61,7 +61,8 @@ associés. Points d'attention spécifiques à la production :
 | Variable | Valeur attendue en production |
 |----------|-------------------------------|
 | `APP_ENV` | `production` |
-| `APP_DEBUG` | `false` — jamais `true`, sous peine d'exposer stack traces et config |
+| `APP_DEBUG` | `false` — forcé à `false` par `config/app.php` dès que `APP_ENV=production` : une erreur renvoie `{"message":"Server Error"}`, sans trace |
+| `SESSION_SECURE_COOKIE` | vide (vaut `true` par défaut en production : cookie envoyé uniquement en HTTPS) |
 | `APP_URL` / `FRONTEND_URL` | domaines réels (`api.expat-inclusion.com` / `app.expat-inclusion.com`) |
 | `SANCTUM_STATEFUL_DOMAINS` | domaine frontend réel |
 | `STRIPE_PLATFORM_FEE_ENABLED` | **`false` pour la V1** : aucune session Stripe, la demande acceptée passe à `confirmed` en un clic |
@@ -69,6 +70,12 @@ associés. Points d'attention spécifiques à la production :
 | `FIREBASE_CREDENTIALS` | chemin vers le service account réel, jamais commité |
 | `ADMIN_SEED_PASSWORD` | laisser vide : `AdminUserSeeder` ne crée aucun compte hors `APP_ENV=local` |
 | `QUEUE_CONNECTION` | `database` (déjà en place) — nécessite un worker actif (`php artisan queue:work`) pour les emails transactionnels (US-16) |
+
+## Durcissement HTTPS (automatique en production)
+
+- Laravel force le schéma `https` pour toutes les URL générées (liens signés, emails de réinitialisation) quand `APP_ENV=production`.
+- L'API et le frontend Next envoient `Strict-Transport-Security` (API : en production seulement), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin` ; Next n'envoie plus `X-Powered-By`.
+- Le TLS lui-même est assuré par l'hébergeur ou le proxy (Railway/Vercel, ou Caddy sur VPS).
 
 ## Étapes de déploiement (Railway + Vercel)
 

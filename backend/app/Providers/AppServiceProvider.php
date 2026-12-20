@@ -22,6 +22,11 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Production runs behind TLS (proxy): generated URLs (signed links, reset mails) must be https.
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
+
         // Limite par défaut sur toute l'API (US-21) : les routes plus
         // sensibles (contact, paiement, réservation, import) gardent leurs
         // propres limites, plus strictes, définies directement sur la route.
