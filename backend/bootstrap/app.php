@@ -19,6 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
+        // Derrière Caddy ou Railway : IP réelle du visiteur (limite de débit par IP). Vide = aucun proxy approuvé.
+        if ($proxies = env('TRUSTED_PROXIES')) {
+            $middleware->trustProxies(at: $proxies === '*' ? '*' : explode(',', $proxies));
+        }
         $middleware->statefulApi();
         $middleware->throttleApi();
         $middleware->alias(['role' => EnsureRole::class, 'not-suspended' => EnsureNotSuspended::class]);

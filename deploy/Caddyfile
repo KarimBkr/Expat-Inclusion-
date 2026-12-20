@@ -1,0 +1,17 @@
+# Reverse proxy with automatic Let's Encrypt HTTPS for both domains (ports 80 and 443 must reach this server).
+{
+	email {$ACME_EMAIL}
+}
+
+{$APP_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy frontend:3000
+}
+
+{$API_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 20MB
+	}
+	reverse_proxy api:8000
+}

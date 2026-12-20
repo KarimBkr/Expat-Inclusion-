@@ -79,28 +79,59 @@ associés. Points d'attention spécifiques à la production :
 
 ## Étapes de déploiement (Railway + Vercel)
 
-**Service web Railway** (*Root Directory* = `backend`) — commande de démarrage :
-
-```bash
-composer install --no-dev --optimize-autoloader && \
-php artisan migrate --force && \
-php artisan config:cache && php artisan route:cache && php artisan event:cache && \
-php artisan serve --host=0.0.0.0 --port=$PORT
-```
+**Service web Railway** (*Root Directory* = `backend`) : Railway détecte
+`backend/Dockerfile` et construit l'image (PHP 8.4, FrankenPHP, dépendances
+sans dev). Laisser la commande de démarrage **vide** : l'image lance
+`backend/docker/start.sh`, qui exécute `php artisan migrate --force`,
+`storage:link`, les caches `config`/`route`/`event`, puis sert l'API sur
+`$PORT`. Ajouter `TRUSTED_PROXIES=*` (IP réelle des visiteurs derrière le
+proxy Railway, pour la limite de débit).
 
 **Service worker Railway** (même repo, *Root Directory* = `backend`, service
-séparé) — commande de démarrage :
-
-```bash
-php artisan queue:work --tries=3
-```
+séparé) : même image, variable `ROLE=worker` (ou commande de démarrage
+`php artisan queue:work --tries=3`, toujours valable).
 
 Railway relance automatiquement un service qui crash — pas de Supervisor à
 configurer manuellement. Sans ce service worker actif, les emails
 transactionnels (US-16) ne partent jamais.
 
 **Frontend Vercel** (*Root Directory* = `frontend`) : build (`pnpm build`) et
-démarrage gérés automatiquement par Vercel, aucune commande à fournir.
+démarrage gérés automatiquement par Vercel, aucune commande à fournir
+(`output: "standalone"` de `next.config.ts` ne sert qu'à l'image Docker,
+Vercel l'ignore).
+
+## Déploiement sur un serveur unique (VPS, Docker Compose)
+
+Alternative à Railway + Vercel : tout tourne sur un seul serveur avec
+Docker. Fichiers dans `deploy/` :
+
+- `docker-compose.prod.yml` : `api` (migrations au démarrage), `worker`
+  (file d'attente), `scheduler` (`schedule:work`), `frontend` (Next.js
+  standalone), `mysql` (8.4, volume `mysql`) et `caddy` (seul service exposé,
+  ports 80/443, certificats Let's Encrypt automatiques pour `APP_DOMAIN` et
+  `API_DOMAIN`, conservés dans le volume `caddy_data`). Les fichiers envoyés
+  (photos, documents) sont dans le volume `storage`.
+- `Caddyfile` : proxy HTTPS `APP_DOMAIN` → frontend, `API_DOMAIN` → api
+  (corps de requête limité à 20 Mo).
+- `.env.production.example` : toutes les variables, à copier en
+  `.env.production` (jamais commité).
+
+Mise en route :
+
+```bash
+cd deploy
+cp .env.production.example .env.production   # remplir chaque valeur
+cp /chemin/firebase-service-account.json .   # compte de service Firebase
+docker compose --env-file .env.production -f docker-compose.prod.yml run --rm api php artisan key:generate --show
+# copier la clé affichée dans APP_KEY de .env.production, puis :
+docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build
+docker compose --env-file .env.production -f docker-compose.prod.yml exec api php artisan admin:create email@cliente.fr "Nom"
+```
+
+Prérequis : les enregistrements DNS A de `APP_DOMAIN` et `API_DOMAIN`
+pointent vers le serveur, ports 80 et 443 ouverts. Mise à jour :
+`git pull` puis la même commande `up -d --build` (les migrations passent au
+redémarrage de `api`).
 
 ## Activer le paiement plus tard (post-V1)
 

@@ -8,6 +8,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Self-contained server for the Docker image (frontend/Dockerfile); Vercel ignores it.
+  output: "standalone",
   poweredByHeader: false,
   // HSTS is ignored by browsers over plain http, so sending it everywhere is harmless locally.
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],

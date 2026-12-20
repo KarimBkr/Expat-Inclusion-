@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+vendor
+node_modules
+storage/app/private/*
+storage/app/public/*
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing/*
+bootstrap/cache/*.php
+database/*.sqlite
+tests
+firebase-service-account.json
+*.log

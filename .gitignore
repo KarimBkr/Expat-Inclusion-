@@ -27,6 +27,7 @@ backend/bootstrap/cache/*
 # ── Variables d'environnement ─────────────────────────────────────
 .env
 .env.local
+.env.production
 .env.*.local
 !.env.example
 
