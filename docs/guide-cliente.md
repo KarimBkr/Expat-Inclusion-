@@ -52,10 +52,11 @@ connaît votre mot de passe : vous le choisissez vous-même.
    regarder dans les courriers indésirables).
 2. Cliquez sur le bouton du message. **Le lien est valable 60 minutes.**
 3. Sur la page **Nouveau mot de passe**, saisissez un mot de passe de
-   **8 caractères minimum**, puis répétez-le dans **Confirmer le mot de passe**.
+   **8 caractères minimum, dont au moins une lettre et un chiffre**, puis répétez-le dans **Confirmer le mot de passe**.
 4. Cliquez sur **Réinitialiser le mot de passe**, puis connectez-vous (étape 1).
+   La page de connexion confirme « Mot de passe modifié ».
 
-Si le lien a expiré, la page affiche « Lien de réinitialisation invalide » :
+Si le lien a expiré, la page affiche « Ce lien de réinitialisation est invalide ou a expiré » :
 utilisez simplement « Mot de passe oublié » (étape 3) pour en recevoir un
 nouveau.
 
@@ -234,7 +235,10 @@ comme à la rubrique 5.
 
 - **Je ne reçois pas l'email** : vérifiez les courriers indésirables, attendez
   quelques minutes, puis refaites « Mot de passe oublié ».
-- **« Trop de tentatives »** : attendez une minute avant de réessayer.
+- **« Trop de tentatives »** : attendez quelques minutes avant de réessayer.
+- **Les messages du formulaire de contact** arrivent dans la boîte mail
+  indiquée à l'équipe technique lors de la mise en ligne. Pour en changer,
+  demandez-lui de modifier ce réglage.
 - **Une page affiche une erreur** : rechargez la page. Si l'erreur persiste,
   notez l'heure et la page concernée, faites une capture d'écran et
   transmettez-la à l'équipe technique.

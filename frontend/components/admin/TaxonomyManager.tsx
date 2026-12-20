@@ -213,7 +213,7 @@ export function TaxonomyManager({ meta }: { meta: TaxonomyMeta }) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-1 bg-card border border-line rounded-2xl p-6 h-fit">
           <h2 className="font-semibold text-ink mb-4">
-            {editingId ? "Modifier" : "Ajouter"} un {meta.singular}
+            {editingId ? "Modifier" : "Ajouter"} {meta.singular}
           </h2>
           <form onSubmit={handleSubmit} className="space-y-4">
             {FIELDS[meta.type].map((field) => (

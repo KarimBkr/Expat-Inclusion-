@@ -7,6 +7,7 @@ case "${ROLE:-api}" in
   scheduler) exec php artisan schedule:work ;;
   *)
     php artisan migrate --force
+    php artisan db:seed --force
     php artisan storage:link --force
     php artisan route:cache
     php artisan event:cache

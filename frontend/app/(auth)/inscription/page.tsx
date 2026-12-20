@@ -154,7 +154,7 @@ export default function InscriptionPage() {
                 autoComplete="new-password"
                 required
                 className="w-full px-4 py-2.5 rounded-xl border border-line bg-white text-ink placeholder:text-subtle focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary"
-                placeholder="8 caractères minimum"
+                placeholder="8 caractères, dont une lettre et un chiffre"
               />
               {fieldErrors.password && (
                 <p role="alert" className="mt-1 text-xs text-danger">

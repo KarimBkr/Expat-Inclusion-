@@ -93,6 +93,8 @@ managée), `FIREBASE_CREDENTIALS` (chemin du fichier monté) et
 | `DB_ROOT_PASSWORD` | mot de passe root MySQL (VPS) |
 | `MAIL_MAILER`, `MAIL_SCHEME`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` | SMTP du fournisseur d'emails (obligatoire : mot de passe initial, demandes) |
 | `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME` | expéditeur, par exemple `noreply@<domaine>`, `"Expat Inclusion"` |
+| `CONTACT_RECIPIENT` | boîte mail **réelle** de la cliente qui reçoit les messages du formulaire de contact (sinon ils partent vers `MAIL_FROM_ADDRESS`, souvent une adresse `noreply` que personne ne lit) |
+| `NEXT_PUBLIC_LEGAL_HOST` | hébergeur affiché dans les mentions légales (obligatoire, LCEN) : nom, adresse, téléphone, par exemple `Hébergeur : Société X, 1 rue Y, 75000 Paris, 01 23 45 67 89` (intégré au build du frontend) |
 | `STRIPE_PLATFORM_FEE_ENABLED` | **`false` en V1** (aucun paiement) |
 | `STRIPE_KEY`, `STRIPE_SECRET`, `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | vides en V1 |
 | `STRIPE_PLATFORM_FEE_AMOUNT`, `STRIPE_CURRENCY` | `2000`, `eur` (inutilisés en V1) |
@@ -107,6 +109,11 @@ production), `BROADCAST_CONNECTION`, `PORT` (fourni par Railway),
 **vide** : aucun compte de test n'est créé hors `APP_ENV=local`.
 
 ## 4. Créer le compte administrateur de la cliente
+
+Au démarrage, le service `api` applique les migrations puis `db:seed` : les
+listes (pays, spécialités, langues, niveaux, modalités) sont remplies **seulement
+si elles sont vides**, donc les modifications de la cliente ne sont jamais
+écrasées. Aucun compte n'est créé en production.
 
 Aucun compte ni mot de passe n'est livré. Après le premier démarrage :
 

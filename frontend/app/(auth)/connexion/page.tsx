@@ -11,6 +11,12 @@ export default function ConnexionPage() {
   const { user, loading, login } = useAuth();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const [resetDone, setResetDone] = useState(false);
+
+  // window.location rather than useSearchParams: no Suspense boundary needed on this static page.
+  useEffect(() => {
+    setResetDone(new URLSearchParams(window.location.search).get("reset") === "1");
+  }, []);
 
   useEffect(() => {
     if (!loading && user) router.replace("/dashboard");
@@ -42,6 +48,14 @@ export default function ConnexionPage() {
         </div>
 
         <div className="bg-card rounded-2xl shadow-sm border border-line p-8">
+          {resetDone && !error && (
+            <div
+              role="status"
+              className="mb-6 p-3 bg-primary-light text-primary text-sm rounded-lg"
+            >
+              Mot de passe modifié. Connectez-vous avec votre nouveau mot de passe.
+            </div>
+          )}
           {error && (
             <div role="alert" className="mb-6 p-3 bg-danger/10 text-danger text-sm rounded-lg">
               {error}

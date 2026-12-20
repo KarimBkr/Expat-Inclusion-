@@ -14,11 +14,11 @@ export interface TaxonomyMeta {
 }
 
 export const TAXONOMY_TYPES: TaxonomyMeta[] = [
-  { type: "countries", label: "Pays", singular: "pays" },
-  { type: "specializations", label: "Spécialités", singular: "spécialité" },
-  { type: "languages", label: "Langues", singular: "langue" },
-  { type: "school-levels", label: "Niveaux scolaires", singular: "niveau scolaire" },
-  { type: "modalities", label: "Modalités", singular: "modalité" },
+  { type: "countries", label: "Pays", singular: "un pays" },
+  { type: "specializations", label: "Spécialités", singular: "une spécialité" },
+  { type: "languages", label: "Langues", singular: "une langue" },
+  { type: "school-levels", label: "Niveaux scolaires", singular: "un niveau scolaire" },
+  { type: "modalities", label: "Modalités", singular: "une modalité" },
 ];
 
 export type TaxonomyRecord = Record<string, string | number | boolean | null> & { id: number };

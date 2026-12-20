@@ -17,7 +17,7 @@ class SendContactEmail implements ShouldQueue
 
     public function handle(): void
     {
-        Mail::to(config('mail.from.address'))
+        Mail::to(config('mail.contact_recipient') ?: config('mail.from.address'))
             ->send(new ContactReceived($this->data));
     }
 }

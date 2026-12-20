@@ -7,6 +7,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Kreait\Firebase\Exception\FirebaseException;
 
@@ -41,6 +42,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*'),
         );
+
+        // Trop de requêtes (connexion, contact…) : message en français, en-têtes Retry-After conservés.
+        $exceptions->render(fn (ThrottleRequestsException $e, Request $request) => $request->is('api/*')
+            ? response()->json(['message' => 'Trop de tentatives. Veuillez réessayer dans quelques minutes.'], 429, $e->getHeaders())
+            : null);
 
         // Firebase non configuré ou en panne : la messagerie est indisponible, pas l'API entière.
         $exceptions->render(fn (FirebaseException $e, Request $request) => $request->is('api/*')

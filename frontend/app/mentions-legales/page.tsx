@@ -27,9 +27,10 @@ export default function MentionsLegalesPage() {
 
           <section>
             <h2 className="text-lg font-bold mb-3 text-ink">2. Hébergement</h2>
-            <p className="text-subtle">
-              Les informations relatives à l&apos;hébergement seront mises à jour avant
-              l&apos;ouverture publique de la plateforme.
+            <p>
+              {/* Host name and address (LCEN) are set at deployment: NEXT_PUBLIC_LEGAL_HOST. */}
+              {process.env.NEXT_PUBLIC_LEGAL_HOST ||
+                "Hébergeur : les coordonnées de l'hébergeur sont disponibles sur demande à contact@expat-inclusion.com."}
             </p>
           </section>
 
@@ -58,6 +59,10 @@ export default function MentionsLegalesPage() {
               enfants n&apos;est collectée ni stockée.
             </p>
             <p className="mb-3">
+              <strong>Sous-traitants :</strong> l&apos;hébergeur (section 2), le service
+              d&apos;envoi des emails et Google Firebase (messagerie entre familles et AESH).
+            </p>
+            <p className="mb-3">
               <strong>Durée de conservation :</strong> les données sont conservées pendant la durée
               d&apos;activité du compte et supprimées sur demande.
             </p>
@@ -79,7 +84,7 @@ export default function MentionsLegalesPage() {
             <h2 className="text-lg font-bold mb-3 text-ink">5. Cookies</h2>
             <p>
               Ce site utilise uniquement les cookies strictement nécessaires au fonctionnement de
-              l&apos;authentification sécurisée (session Sanctum). Aucun cookie publicitaire ou de
+              l&apos;authentification sécurisée (cookie de session). Aucun cookie publicitaire ou de
               traçage tiers n&apos;est utilisé.
             </p>
           </section>

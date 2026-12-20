@@ -115,4 +115,7 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    // Mailbox that receives the public contact form (falls back to the sender address).
+    'contact_recipient' => env('CONTACT_RECIPIENT'),
+
 ];

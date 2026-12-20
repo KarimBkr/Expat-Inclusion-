@@ -74,7 +74,7 @@ const MONEY_LINE =
 
 const stats = [
   { value: "30+", label: "Pays du réseau AEFE" },
-  { value: "10", label: "Spécialisations couvertes" },
+  { value: "10+", label: "Troubles et besoins accompagnés" },
   { value: "100%", label: "Profils examinés avant publication" },
 ];
 
