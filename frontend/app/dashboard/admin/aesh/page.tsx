@@ -276,24 +276,31 @@ export default function AdminAeshPage() {
                 )}
               </div>
 
-              {selected.verification_status === "pending" && (
+              {selected.verification_status !== "rejected" && (
                 <div className="border-t border-line pt-4">
                   <h3 className="text-sm font-semibold text-ink mb-3">Décision</h3>
+                  {selected.verification_status === "published" && !rejecting && (
+                    <p className="text-xs text-subtle mb-3">
+                      Rejeter ce profil le retire immédiatement de la recherche des familles.
+                    </p>
+                  )}
                   {!rejecting ? (
                     <div className="flex flex-wrap gap-2">
-                      <Button
-                        size="sm"
-                        className="min-h-11"
-                        disabled={actionPending}
-                        onClick={() =>
-                          runAction(
-                            () => approveAeshProfile(selected.id),
-                            "Profil approuvé. Vous pouvez maintenant le publier."
-                          )
-                        }
-                      >
-                        Approuver
-                      </Button>
+                      {selected.verification_status === "pending" && (
+                        <Button
+                          size="sm"
+                          className="min-h-11"
+                          disabled={actionPending}
+                          onClick={() =>
+                            runAction(
+                              () => approveAeshProfile(selected.id),
+                              "Profil approuvé. Vous pouvez maintenant le publier."
+                            )
+                          }
+                        >
+                          Approuver
+                        </Button>
+                      )}
                       <Button
                         size="sm"
                         variant="outline"

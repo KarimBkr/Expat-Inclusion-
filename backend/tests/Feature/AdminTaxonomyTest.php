@@ -77,6 +77,57 @@ class AdminTaxonomyTest extends TestCase
         $this->assertDatabaseMissing('modalities', ['slug' => 'a-supprimer']);
     }
 
+    public function test_suppression_refusee_si_langue_utilisee_par_un_aesh(): void
+    {
+        $language = \App\Models\Language::create(['code' => 'xx', 'name' => 'Langue test']);
+        $aesh = User::factory()->create(['role' => 'aesh']);
+        $profile = \App\Models\AeshProfile::create([
+            'user_id'  => $aesh->id,
+            'bio'      => 'Accompagnante spécialisée avec une solide expérience de terrain.',
+            'timezone' => 'Europe/Paris',
+            'phone'    => '+33612345678',
+        ]);
+        $profile->languages()->attach($language->id);
+
+        $this->actingAs($this->admin)
+            ->deleteJson("/api/admin/taxonomies/languages/{$language->id}")
+            ->assertStatus(409)
+            ->assertJsonPath('message', 'Impossible de supprimer : cette entrée est utilisée par des profils.');
+
+        $this->assertDatabaseHas('languages', ['id' => $language->id]);
+        $this->assertDatabaseHas('aesh_profile_language', ['language_id' => $language->id]);
+
+        $profile->languages()->detach($language->id);
+        $this->actingAs($this->admin)
+            ->deleteJson("/api/admin/taxonomies/languages/{$language->id}")
+            ->assertOk();
+    }
+
+    public function test_suppression_refusee_si_specialite_utilisee_par_un_parent(): void
+    {
+        $specialization = \App\Models\Specialization::create(['slug' => 'test-parent', 'name' => 'Spécialité test']);
+        \App\Models\ParentProfile::create([
+            'user_id'           => $this->parent->id,
+            'country_id'        => Country::first()->id,
+            'school_level_id'   => \App\Models\SchoolLevel::first()->id,
+            'specialization_id' => $specialization->id,
+            'timezone'          => 'Europe/Paris',
+            'phone'             => '+33612345678',
+            'child_first_name'  => 'Lucas',
+            'child_brief'       => 'Besoin d\'accompagnement en lecture.',
+            'consent_terms'           => true,
+            'consent_data_processing' => true,
+            'consent_marketing'       => false,
+            'consented_at'      => now(),
+        ]);
+
+        $this->actingAs($this->admin)
+            ->deleteJson("/api/admin/taxonomies/specializations/{$specialization->id}")
+            ->assertStatus(409);
+
+        $this->assertDatabaseHas('specializations', ['id' => $specialization->id]);
+    }
+
     public function test_parent_ne_peut_pas_acceder_au_crud_admin(): void
     {
         $this->actingAs($this->parent)

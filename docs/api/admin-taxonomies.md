@@ -53,7 +53,7 @@ Met à jour une entrée. Même corps que POST.
 | Code | Cas |
 |------|-----|
 | 200 | Supprimé |
-| 409 | Entrée utilisée (ex. pays lié à un profil parent) |
+| 409 | Entrée utilisée par un profil parent ou AESH (pays, langue, spécialité, niveau, modalité) |
 | 403 | Non admin |
 | 404 | Type ou ID inconnu |
 

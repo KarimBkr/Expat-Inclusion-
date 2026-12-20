@@ -74,9 +74,10 @@ class AeshProfileController extends Controller
     {
         $profile = AeshProfile::findOrFail($id);
 
-        if (! $profile->isPending()) {
+        // A published profile can be withdrawn too: rejecting clears published_at.
+        if ($profile->verification_status === AeshProfile::STATUS_REJECTED) {
             return response()->json([
-                'message' => 'Seul un profil en attente peut être rejeté.',
+                'message' => 'Ce profil est déjà rejeté.',
             ], 422);
         }
 

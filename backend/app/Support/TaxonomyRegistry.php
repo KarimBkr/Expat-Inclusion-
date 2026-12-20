@@ -8,6 +8,7 @@ use App\Models\Modality;
 use App\Models\SchoolLevel;
 use App\Models\Specialization;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
 class TaxonomyRegistry
@@ -74,13 +75,28 @@ class TaxonomyRegistry
         };
     }
 
+    /** Foreign key column per type; AESH pivots are named aesh_profile_<column without _id>. */
+    private const COLUMNS = [
+        'countries'       => 'country_id',
+        'specializations' => 'specialization_id',
+        'languages'       => 'language_id',
+        'school-levels'   => 'school_level_id',
+        'modalities'      => 'modality_id',
+    ];
+
+    /** Columns of parent_profiles that reference a taxonomy (no cascade: deleting would fail or orphan). */
+    private const PARENT_COLUMNS = ['country_id', 'specialization_id', 'school_level_id'];
+
     public static function isInUse(string $type, Model $record): bool
     {
-        return match ($type) {
-            'countries' => $record instanceof Country && $record->parentProfiles()->exists(),
-            'specializations', 'school-levels' => false,
-            'languages', 'modalities' => false,
-            default => false,
-        };
+        $column = self::COLUMNS[$type] ?? null;
+        if ($column === null) {
+            return false;
+        }
+        $pivot = 'aesh_profile_'.substr($column, 0, -3);
+
+        return DB::table($pivot)->where($column, $record->getKey())->exists()
+            || (in_array($column, self::PARENT_COLUMNS, true)
+                && DB::table('parent_profiles')->where($column, $record->getKey())->exists());
     }
 }

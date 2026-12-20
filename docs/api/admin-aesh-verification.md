@@ -1,6 +1,6 @@
 # Admin — Vérification profils AESH (US-08)
 
-Workflow admin : **pending → approved → published** ou **pending → rejected**.
+Workflow admin : **pending → approved → published** ou **pending/approved/published → rejected** (rejeter un profil publié le retire de la recherche).
 
 > Le profil professionnel complet (langues, pays, modalités, niveaux, spécialités) a été livré par US-05/06. Aucun tarif n'est collecté : la rémunération se convient hors plateforme.
 
@@ -33,7 +33,7 @@ Profil `pending` uniquement.
 
 ## POST /api/admin/aesh-profiles/{id}/reject
 
-Corps : `{ "rejection_reason": "..." }` — profil `pending` uniquement.
+Corps : `{ "rejection_reason": "..." }` — tout profil non encore rejeté (422 sinon) ; `published_at` est remis à null.
 
 ## POST /api/admin/aesh-profiles/{id}/publish
 
@@ -78,7 +78,7 @@ déclaration de façade avant de faire confiance à la candidature. Processus :
    libellé et de ce qu'il affirme.
 
 Si l'entretien confirme au contraire le doute, l'admin utilise le circuit
-existant (`reject` si le profil est encore `pending`, ou une note interne
+existant (`reject`, qui retire aussi un profil publié, ou une note interne
 sinon) : il n'y a pas d'état « entretien échoué » distinct.
 
 ### POST /api/admin/aesh-profiles/{id}/interview-invitation

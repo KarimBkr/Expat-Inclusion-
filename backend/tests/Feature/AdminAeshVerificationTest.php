@@ -61,6 +61,25 @@ class AdminAeshVerificationTest extends TestCase
             ->assertJsonPath('data.verification_status', 'rejected');
     }
 
+    public function test_admin_peut_retirer_un_profil_publie_en_le_rejetant(): void
+    {
+        $this->profile->update(['verification_status' => 'published', 'published_at' => now()]);
+
+        $this->actingAs($this->admin)
+            ->postJson("/api/admin/aesh-profiles/{$this->profile->id}/reject", [
+                'rejection_reason' => 'Signalement vérifié.',
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.verification_status', 'rejected');
+
+        $this->assertNull($this->profile->fresh()->published_at);
+        $this->actingAs($this->admin)
+            ->postJson("/api/admin/aesh-profiles/{$this->profile->id}/reject", [
+                'rejection_reason' => 'Encore.',
+            ])
+            ->assertStatus(422);
+    }
+
     public function test_admin_peut_publier_un_profil_approuve(): void
     {
         $this->profile->update(['verification_status' => AeshProfile::STATUS_APPROVED]);
