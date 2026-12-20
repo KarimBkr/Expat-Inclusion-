@@ -4,6 +4,11 @@ Ce guide permet de lancer l'application en local et de la tester à la main, rô
 L'installation complète (Docker, Firebase, Stripe) est décrite dans `README.md` ; les parcours
 détaillés par user story sont dans `docs/qa/`.
 
+Documents de livraison :
+- [Guide de la cliente](docs/guide-cliente.md) — l'administration pas à pas, sans technique.
+- [Note de déploiement](docs/ops/deploiement.md) — mise en ligne, variables, sauvegardes.
+- [Rapport de vérification V1](docs/qa/rapport-verification-v1.md) — testé, corrigé, restant.
+
 ## 1. Lancer l'application
 
 Prérequis : PHP 8.3+, Composer, Node 20+, pnpm. Docker est optionnel.

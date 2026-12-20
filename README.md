@@ -10,6 +10,9 @@ Pour tester sans Docker : backend en SQLite (`DB_CONNECTION=sqlite`, `MAIL_MAILE
 dans `backend/` et `pnpm dev` dans `frontend/`. Étapes complètes, création des comptes de test
 et liste des tests manuels par rôle : **[`TEST_GUIDE.md`](TEST_GUIDE.md)**.
 
+Mise en production : [note de déploiement](docs/ops/deploiement.md) · administration :
+[guide de la cliente](docs/guide-cliente.md) · [rapport de vérification V1](docs/qa/rapport-verification-v1.md).
+
 ---
 
 ## Prérequis
