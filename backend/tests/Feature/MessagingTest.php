@@ -183,9 +183,10 @@ class MessagingTest extends TestCase
         $this->makeBookingThroughHistory();
         $this->app->bind(FirebaseAuth::class, fn () => throw new \Kreait\Firebase\Exception\RuntimeException('Unable to determine the Firebase Project ID'));
 
+        // L'inbox ne lit que la base : elle reste disponible, seul le chat temps réel est coupé.
         $this->actingAs($this->parent)->getJson('/api/conversations')
-            ->assertStatus(503)
-            ->assertJsonPath('message', 'Messagerie momentanément indisponible.');
+            ->assertOk()
+            ->assertJsonCount(1, 'data');
         $this->actingAs($this->parent)->postJson('/api/firebase/token')->assertStatus(503);
     }
 

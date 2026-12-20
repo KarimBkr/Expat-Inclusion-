@@ -18,7 +18,7 @@ class ConversationController extends Controller
     public function index(Request $request): JsonResponse
     {
         $user = $request->user();
-        $bookings = app(FirebaseTokenService::class)->conversableBookingsFor($user);
+        $bookings = FirebaseTokenService::conversableBookingsFor($user);
 
         $data = $bookings->map(fn (BookingRequest $booking) => $this->serialize($booking, $user));
 

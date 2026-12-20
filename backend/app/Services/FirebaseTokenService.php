@@ -52,7 +52,7 @@ class FirebaseTokenService
      *
      * @return Collection<int, BookingRequest>
      */
-    public function conversableBookingsFor(User $user): Collection
+    public static function conversableBookingsFor(User $user): Collection
     {
         $query = BookingRequest::query()
             ->whereHas('statusHistories', fn ($q) => $q->where('to_status', BookingStatus::Accepted))
