@@ -6,6 +6,11 @@ débit en place, sauvegardes et supervision. Il ne remplace pas les parcours
 QA par feature (`docs/qa/*.md`), à rejouer sur l'environnement cible avant
 ouverture.
 
+Documents liés : [note de déploiement](deploiement.md) (mise en ligne, toutes
+les variables, mise à jour, sauvegarde/restauration, `admin:create`),
+[guide de la cliente](../guide-cliente.md) (administration, non technique) et
+[rapport de vérification V1](../qa/rapport-verification-v1.md).
+
 ## Hébergement retenu
 
 Aucun serveur de production ou de préproduction n'est provisionné à ce jour.
