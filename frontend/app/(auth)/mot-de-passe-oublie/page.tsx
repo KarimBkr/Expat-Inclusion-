@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { type FormEvent, useState } from "react";
 import { forgotPassword } from "@/services/auth";
+import type { ApiError } from "@/types/auth";
 
 export default function MotDePasseOubliePage() {
   const [pending, setPending] = useState(false);
@@ -19,8 +20,8 @@ export default function MotDePasseOubliePage() {
     try {
       await forgotPassword({ email: fd.get("email") as string });
       setSent(true);
-    } catch {
-      setError("Une erreur est survenue. Veuillez réessayer.");
+    } catch (err) {
+      setError((err as ApiError).message ?? "Une erreur est survenue. Veuillez réessayer.");
     } finally {
       setPending(false);
     }
@@ -69,7 +70,9 @@ export default function MotDePasseOubliePage() {
 
         <div className="bg-card rounded-2xl shadow-sm border border-line p-8">
           {error && (
-            <div className="mb-6 p-3 bg-danger/10 text-danger text-sm rounded-lg">{error}</div>
+            <div role="alert" className="mb-6 p-3 bg-danger/10 text-danger text-sm rounded-lg">
+              {error}
+            </div>
           )}
 
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -84,7 +87,7 @@ export default function MotDePasseOubliePage() {
                 autoComplete="email"
                 required
                 className="w-full px-4 py-2.5 rounded-xl border border-line bg-white text-ink placeholder:text-subtle focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary"
-                placeholder="marie@exemple.com"
+                placeholder="Votre adresse email"
               />
             </div>
 

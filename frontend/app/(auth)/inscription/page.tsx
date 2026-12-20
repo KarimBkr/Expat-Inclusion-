@@ -114,9 +114,13 @@ export default function InscriptionPage() {
                 autoComplete="name"
                 required
                 className="w-full px-4 py-2.5 rounded-xl border border-line bg-white text-ink placeholder:text-subtle focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary"
-                placeholder="Marie Dupont"
+                placeholder="Prénom et nom"
               />
-              {fieldErrors.name && <p className="mt-1 text-xs text-danger">{fieldErrors.name}</p>}
+              {fieldErrors.name && (
+                <p role="alert" className="mt-1 text-xs text-danger">
+                  {fieldErrors.name}
+                </p>
+              )}
             </div>
 
             <div>
@@ -130,9 +134,13 @@ export default function InscriptionPage() {
                 autoComplete="email"
                 required
                 className="w-full px-4 py-2.5 rounded-xl border border-line bg-white text-ink placeholder:text-subtle focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary"
-                placeholder="marie@exemple.com"
+                placeholder="Votre adresse email"
               />
-              {fieldErrors.email && <p className="mt-1 text-xs text-danger">{fieldErrors.email}</p>}
+              {fieldErrors.email && (
+                <p role="alert" className="mt-1 text-xs text-danger">
+                  {fieldErrors.email}
+                </p>
+              )}
             </div>
 
             <div>
@@ -149,7 +157,9 @@ export default function InscriptionPage() {
                 placeholder="8 caractères minimum"
               />
               {fieldErrors.password && (
-                <p className="mt-1 text-xs text-danger">{fieldErrors.password}</p>
+                <p role="alert" className="mt-1 text-xs text-danger">
+                  {fieldErrors.password}
+                </p>
               )}
             </div>
 
@@ -170,7 +180,9 @@ export default function InscriptionPage() {
                 placeholder="Répétez le mot de passe"
               />
               {fieldErrors.password_confirmation && (
-                <p className="mt-1 text-xs text-danger">{fieldErrors.password_confirmation}</p>
+                <p role="alert" className="mt-1 text-xs text-danger">
+                  {fieldErrors.password_confirmation}
+                </p>
               )}
             </div>
 

@@ -78,7 +78,7 @@ export default function ContactPage() {
                 type="text"
                 required
                 autoComplete="name"
-                placeholder="Jean Dupont"
+                placeholder="Prénom et nom"
                 value={form.name}
                 onChange={handleChange}
                 className={inputClass}
@@ -95,7 +95,7 @@ export default function ContactPage() {
                 type="email"
                 required
                 autoComplete="email"
-                placeholder="jean@exemple.com"
+                placeholder="Votre adresse email"
                 value={form.email}
                 onChange={handleChange}
                 className={inputClass}
