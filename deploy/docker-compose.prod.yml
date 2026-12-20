@@ -71,6 +71,36 @@ services:
       timeout: 5s
       retries: 10
 
+  # Daily backup of the database and uploaded files into ./backups (14 days kept). See docs/ops/runbook.md §Sauvegardes.
+  backup:
+    build:
+      # mysql image for mysqldump/mysql; tar and find are not in its slim base
+      dockerfile_inline: |
+        FROM mysql:8.4
+        RUN microdnf install -y tar findutils && microdnf clean all
+    image: expat-inclusion-backup
+    restart: unless-stopped
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_DATABASE: ${DB_DATABASE}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      STORAGE_DIR: /data/storage
+      BACKUP_DIR: /backups
+      KEEP_DAYS: "14"
+    volumes:
+      - storage:/data/storage
+      - ./backups:/backups
+      - ./backup.sh:/usr/local/bin/backup.sh:ro
+      - ./restore.sh:/usr/local/bin/restore.sh:ro
+    # shortcut: one run at start then every 24 h; use a host cron instead if exact times matter
+    entrypoint: ["bash", "-c", "while true; do bash /usr/local/bin/backup.sh || echo 'backup failed' >&2; sleep 1d; done"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped

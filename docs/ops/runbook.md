@@ -163,15 +163,30 @@ Des limites plus strictes existent en plus sur les routes sensibles :
 
 ## Sauvegardes
 
-Aucune sauvegarde automatisée n'est en place. À minima avant ouverture :
+`deploy/backup.sh` écrit une archive datée `expat-AAAAMMJJ-HHMMSS.tar.gz` contenant
+la base (`db.sql` via `mysqldump`, ou `db.sqlite` quand `DB_CONNECTION=sqlite`) et
+les fichiers déposés (`storage/app` : photos, documents). Les archives de plus de
+14 jours (`KEEP_DAYS`) sont supprimées à chaque passage. Variables : celles de
+Laravel (`DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`,
+`DB_PASSWORD`) plus `STORAGE_DIR` et `BACKUP_DIR`.
 
-- MySQL : Railway propose des backups automatiques sur ses bases managées —
-  à activer dans les paramètres du service base de données (pas de script
-  `mysqldump` custom nécessaire tant que la BDD reste chez Railway).
-- Firestore : les conversations/messages n'ont pas de valeur métier critique
-  au sens du produit (pas de donnée réglementaire), mais un export périodique
-  reste recommandé si l'hébergeur Firebase le permet nativement (Firestore
-  export géré, pas de script custom nécessaire pour le MVP).
+- **VPS (docker compose)** : le service `backup` de `deploy/docker-compose.prod.yml`
+  fait une sauvegarde au démarrage puis toutes les 24 h dans `deploy/backups/`
+  (hors git). Copier ce dossier hors du serveur régulièrement (rsync, stockage
+  objet) : une sauvegarde restée sur le même disque ne protège pas d'une panne.
+  - Sauvegarde immédiate : `docker compose -f docker-compose.prod.yml exec backup backup.sh`
+  - Restauration : `docker compose -f docker-compose.prod.yml exec backup restore.sh /backups/expat-AAAAMMJJ-HHMMSS.tar.gz`
+    puis `docker compose -f docker-compose.prod.yml restart api worker`.
+- **Railway** : activer les backups de la base managée dans ses paramètres ;
+  `backup.sh` peut aussi tourner depuis un poste ayant `mysqldump`, avec les
+  variables de connexion publiques de la base.
+
+`restore.sh ARCHIVE` remplace la base et les fichiers par ceux de l'archive ; il
+sauvegarde d'abord l'état courant (une restauration erronée peut donc être
+annulée avec l'archive qu'il vient d'écrire).
+
+Firestore (conversations) : pas de donnée réglementaire ; un export géré
+Firestore reste recommandé si besoin, sans script custom.
 
 ## Supervision
 
@@ -189,7 +204,7 @@ monitoring externe simple (UptimeRobot ou équivalent).
 [ ] STRIPE_PLATFORM_FEE_ENABLED=false (V1 sans paiement, aucun compte Stripe requis)
 [ ] FIREBASE_SERVICE_ACCOUNT ajouté aux secrets CI (ou déploiement manuel des Security Rules confirmé)
 [ ] Worker de queue actif et supervisé
-[ ] Sauvegarde MySQL planifiée
+[ ] Sauvegarde planifiée (service `backup` ou backups Railway) et copie hors serveur
 [ ] Parcours QA de chaque US (docs/qa/*.md) rejoué sur l'environnement cible
 [ ] Seuils minimaux du CLAUDE.md atteints (15 profils AESH publiés, 5 pays, 30 leads parents)
 ```

@@ -63,3 +63,6 @@ pnpm-debug.log*
 # ── Fixtures de démo locales (jamais commitées) ──────────────────
 backend/database/seeders/DemoSeeder.php
 docs/qa/comptes-demo.md
+
+# Production backups (deploy/backup.sh)
+deploy/backups/
